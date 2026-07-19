@@ -26,3 +26,17 @@ stages:
     - data/processed/train_trans.csv
     - data/processed/test_trans.csv
     - models/preprocessor.joblib
+
+  train:
+    cmd: python src/model/train.py
+    deps:
+    - src/model/train.py
+    - data/processed/train_trans.csv
+    params:
+    - Train.XGBoost
+    - Train.LightGBM
+    - Train.ElasticNet
+    outs:
+    - models/model.joblib
+    - models/power_transformer.joblib
+    - models/stacking_regressor.joblib
